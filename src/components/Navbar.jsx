@@ -1,89 +1,130 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Dumbbell } from "lucide-react";
+
+const navLinks = [
+  { label: "الرئيسية", href: "/" },
+  { label: "الجدول", href: "/schedule" },
+  { label: "الأكاديميات", href: "/kids" },
+  { label: "من نحن", href: "/about" },
+  { label: "تواصل معنا", href: "/contact" },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // دالة للتحقق من الرابط النشط لتلوينه
-  const isActive = (path) => location.pathname === path;
+  useEffect(() => setMobileOpen(false), [location]);
 
   return (
-    <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled 
-          ? "bg-[#001f3f]/90 backdrop-blur-md py-3 shadow-xl" 
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-12">
-        
-        {/* LOGO - الهوية الرسمية */}
-        <Link to="/" className="flex flex-col items-start">
-          <span className={`text-2xl font-bold tracking-tighter transition-colors ${
-            scrolled ? "text-white" : "text-[#001f3f]"
-          }`}>
-            MALKI <span className="text-[#87CEEB]">GYM</span>
-          </span>
-          <span className={`text-[10px] font-medium transition-colors ${
-            scrolled ? "text-sky-300" : "text-[#003366]"
-          }`}>
-            AL MALKI SPORTS CENTER
-          </span>
-        </Link>
-
-        {/* NAVIGATION LINKS */}
-        <div className="hidden md:flex items-center space-x-8 space-x-reverse">
-          {[
-            { name: "الرئيسية", path: "/" },
-            { name: "الجدول", path: "/schedule" },
-            { name: "الأكاديمية", path: "/kids" },
-            { name: "عن النادي", path: "/about" },
-          ].map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={`text-sm font-bold transition-all hover:text-[#87CEEB] ${
-                isActive(link.path)
-                  ? "text-[#87CEEB] border-b-2 border-[#87CEEB]"
-                  : scrolled ? "text-white" : "text-[#001f3f]"
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
-          
-          {/* Contact Button - متميز */}
-          <Link
-            to="/contact"
-            className={`px-6 py-2 rounded-full font-bold text-sm transition-all ${
-              scrolled
-                ? "bg-[#87CEEB] text-[#001f3f] hover:bg-white"
-                : "bg-[#003366] text-white hover:bg-[#001f3f]"
-            }`}
-          >
-            تواصل معنا
+    <>
+      <motion.header
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-400 ${
+          scrolled
+            ? "glass-nav shadow-glass py-2 mx-4 mt-3 rounded-2xl"
+            : "bg-transparent py-4"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 sky-gradient-bg rounded-xl flex items-center justify-center shadow-sky-sm group-hover:shadow-sky-md transition-shadow">
+              <Dumbbell className="w-5 h-5 text-white" strokeWidth={2.5} />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-ar font-bold text-slate-900 text-base leading-tight">المالكي</span>
+              <span className="font-en text-[10px] text-sky-500 tracking-widest uppercase font-semibold">GYM &amp; SPORTS</span>
+            </div>
           </Link>
-        </div>
 
-        {/* Mobile Menu Icon (Placeholder for functionality) */}
-        <div className="md:hidden">
-           <button className={scrolled ? "text-white" : "text-[#001f3f]"}>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-              </svg>
-           </button>
+          <nav className="hidden md:flex items-center gap-1 font-ar">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? "text-sky-500 bg-sky-50"
+                      : "text-slate-700 hover:text-sky-500 hover:bg-sky-50"
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-indicator"
+                      className="absolute bottom-0.5 inset-x-4 h-0.5 bg-sky-500 rounded-full"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              to="/contact"
+              className="hidden md:inline-flex btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold font-ar"
+            >
+              <span>انضم الآن</span>
+            </Link>
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-sky-50 text-sky-500 hover:bg-sky-100 transition-colors"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
-      </div>
-    </nav>
+      </motion.header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-4 top-20 z-40 glass-card shadow-card rounded-2xl p-4 md:hidden"
+          >
+            <nav className="flex flex-col gap-1 font-ar">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-sky-50 text-sky-500"
+                        : "text-slate-700 hover:bg-sky-50 hover:text-sky-500"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <Link
+                to="/contact"
+                className="mt-2 btn-primary px-4 py-3 rounded-xl text-sm font-semibold text-center"
+              >
+                <span>انضم الآن</span>
+              </Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

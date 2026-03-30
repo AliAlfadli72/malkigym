@@ -1,68 +1,132 @@
 import { Link } from "react-router-dom";
+import { Icon } from "@iconify/react";
+import { Dumbbell, MapPin, Phone, Mail, Clock, Heart } from "lucide-react";
+
+const quickLinks = [
+  { label: "الرئيسية", href: "/" },
+  { label: "الجدول الأسبوعي", href: "/schedule" },
+  { label: "أكاديمية الأطفال", href: "/kids" },
+  { label: "من نحن", href: "/about" },
+  { label: "تواصل معنا", href: "/contact" },
+];
+
+const services = [
+  "صالة اللياقة البدنية",
+  "يوغا والتمدد",
+  "فنون القتال المختلطة",
+  "سبينينج",
+  "TRX وكروسفت",
+  "برامج الأطفال",
+];
+
+const socials = [
+  { icon: "mdi:instagram", href: "#", color: "hover:text-pink-400" },
+  { icon: "mdi:facebook", href: "#", color: "hover:text-blue-400" },
+  { icon: "mdi:youtube", href: "#", color: "hover:text-red-400" },
+  { icon: "mdi:whatsapp", href: "#", color: "hover:text-green-400" },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#001f3f] text-white pt-16 pb-8 border-t border-[#003366]">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
-        
-        {/* القسم الأول: عن النادي والشعار */}
-        <div className="space-y-4 text-right">
-          <h2 className="text-2xl font-bold tracking-tighter">
-            MALKI <span className="text-[#87CEEB]">GYM</span>
-          </h2>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            لياقة تتخطى الحدود.. في قلب دمشق. وجهتكم الرائدة للتميز الرياضي وبناء مجتمع صحي وإيجابي تحت إدارة ناديا سكاتية.
+    <footer className="bg-slate-900 text-slate-300">
+      <div className="max-w-7xl mx-auto px-6 pt-16 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+
+          {/* Brand Column */}
+          <div className="md:col-span-1">
+            <Link to="/" className="flex items-center gap-3 mb-5">
+              <div className="w-11 h-11 sky-gradient-bg rounded-xl flex items-center justify-center">
+                <Dumbbell className="w-5 h-5 text-white" strokeWidth={2.5} />
+              </div>
+              <div className="flex flex-col leading-none">
+                <span className="font-ar font-bold text-white text-lg leading-tight">المالكي</span>
+                <span className="font-en text-[10px] text-sky-400 tracking-widest uppercase">GYM &amp; SPORTS</span>
+              </div>
+            </Link>
+            <p className="font-ar text-sm leading-relaxed text-slate-400 mb-6">
+              مركز رياضي متكامل في قلب دمشق المالكي. أكثر من 10 سنوات من التميز والاحتراف.
+            </p>
+            <div className="flex gap-3">
+              {socials.map((s, i) => (
+                <a
+                  key={i}
+                  href={s.href}
+                  className={`w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 transition-colors ${s.color}`}
+                >
+                  <Icon icon={s.icon} width={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-ar font-bold text-white text-sm mb-5 pb-2 border-b border-slate-700">روابط سريعة</h4>
+            <ul className="space-y-2.5">
+              {quickLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    to={l.href}
+                    className="font-ar text-sm text-slate-400 hover:text-sky-400 transition-colors flex items-center gap-2"
+                  >
+                    <span className="text-sky-500 text-xs">›</span>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h4 className="font-ar font-bold text-white text-sm mb-5 pb-2 border-b border-slate-700">خدماتنا</h4>
+            <ul className="space-y-2.5">
+              {services.map((s, i) => (
+                <li key={i} className="font-ar text-sm text-slate-400 flex items-center gap-2">
+                  <span className="text-sky-500 text-xs">›</span>
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="font-ar font-bold text-white text-sm mb-5 pb-2 border-b border-slate-700">معلومات التواصل</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
+                <span className="font-ar text-sm text-slate-400 leading-relaxed">دمشق، المالكي، شارع عبد المنعم رياض</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-sky-400 flex-shrink-0" />
+                <span className="font-en text-sm text-slate-400 dir-ltr">011-3719281</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-sky-400 flex-shrink-0" />
+                <span className="font-en text-sm text-slate-400">info@malkigym.sy</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Clock className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
+                <span className="font-ar text-sm text-slate-400 leading-relaxed">
+                  يومياً من 6 صباحاً حتى 11 مساءً
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="sky-divider mb-6" />
+
+        {/* Bottom Bar */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-ar text-xs text-slate-500 flex items-center gap-1.5">
+            صُنع بـ <Heart className="w-3 h-3 text-sky-500" /> لنادي المالكي الرياضي، دمشق
           </p>
-        </div>
-
-        {/* القسم الثاني: روابط سريعة */}
-        <div className="text-right">
-          <h3 className="text-[#87CEEB] font-bold mb-6">روابط سريعة</h3>
-          <ul className="space-y-3 text-sm text-gray-300">
-            <li><Link to="/" className="hover:text-white transition">الرئيسية</Link></li>
-            <li><Link to="/schedule" className="hover:text-white transition">جدول الحصص</Link></li>
-            <li><Link to="/kids" className="hover:text-white transition">أكاديمية الأطفال</Link></li>
-            <li><Link to="/about" className="hover:text-white transition">عن النادي</Link></li>
-          </ul>
-        </div>
-
-        {/* القسم الثالث: الخدمات */}
-        <div className="text-right">
-          <h3 className="text-[#87CEEB] font-bold mb-6">برامجنا</h3>
-          <ul className="space-y-3 text-sm text-gray-300">
-            <li>TRX & Spinning</li>
-            <li>Kick Boxing & Muay Thai</li>
-            <li>Pilates & Stretching</li>
-            <li>Malki Kids Academy</li>
-          </ul>
-        </div>
-
-        {/* القسم الرابع: التواصل والموقع */}
-        <div className="text-right">
-          <h3 className="text-[#87CEEB] font-bold mb-6">اتصل بنا</h3>
-          <ul className="space-y-3 text-sm text-gray-300">
-            <li className="flex justify-end gap-2">
-              <span>دمشق، المالكي، شارع عبد المنعم رياض</span>
-              <span>📍</span>
-            </li>
-            <li className="flex justify-end gap-2">
-              <span className="dir-ltr">011-3719281</span>
-              <span>📞</span>
-            </li>
-            <li className="flex justify-end gap-2">
-              <span>@malki_gym</span>
-              <span>📸</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      {/* خط الحقوق السفلي */}
-      <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
-        <p>© 2026 نادي المالكي الرياضي - جميع الحقوق محفوظة</p>
-        <div className="flex gap-6">
-          <a href="#" className="hover:text-white transition">سياسة الخصوصية</a>
-          <a href="#" className="hover:text-white transition">شروط الخدمة</a>
+          <p className="font-en text-xs text-slate-600">
+            © {new Date().getFullYear()} Malki Gym &amp; Sports Center. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

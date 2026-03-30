@@ -3,9 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>نادي المالكي الرياضي</title>
+
+    <!-- ── SEO ── -->
+    <title>نادي المالكي الرياضي | Damascus Fitness &amp; Sports Center</title>
+    <meta name="description" content="نادي المالكي الرياضي في دمشق – مركز رياضي متكامل يضم صالة ألعاب، MMA، يوغا، وأكاديمية الأطفال. انضم إلينا اليوم!" />
+    <meta name="keywords" content="نادي المالكي, gym Damascus, fitness Syria, MMA Damascus, yoga Damascus, اكاديمية اطفال دمشق" />
+    <meta property="og:title" content="نادي المالكي الرياضي | Damascus" />
+    <meta property="og:description" content="لياقة تتخطى الحدود.. في قلب دمشق" />
+    <meta property="og:type" content="website" />
+
+    <!-- ── Fonts: preconnect first, then load with display=swap ── -->
+    <!-- preconnect reduces DNS + TLS time on slow connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Only load Cairo (Arabic) + Inter (Latin) — removed Poppins to save ~30KB
+      display=swap: text shows immediately in system font, then swaps
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-black text-white">
+  <body class="bg-white antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
